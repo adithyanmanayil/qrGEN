@@ -1,4 +1,4 @@
-```css
+
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100;200;300;400;500;600;700;800;900&display=swap');
 
 * {
@@ -8,12 +8,12 @@
 
 body {
     margin: 0;
+    min-height: 100vh;
     overflow-x: hidden;
-    position: relative;
     background: #d6d6d6;
 }
 
-/* Grid background */
+/* Grid Background */
 
 body::before {
     content: "";
@@ -27,6 +27,7 @@ body::before {
     background-size: 150px 150px;
     animation: gridMove 10s linear infinite;
     mix-blend-mode: overlay;
+
     pointer-events: none;
     z-index: 0;
 }
@@ -55,21 +56,20 @@ body::before {
     padding: 20px;
 }
 
-h1, h4, h3 {
-    user-select: none;
+h1, h3, h4 {
     color: #31105c;
+    user-select: none;
 }
 
 h1 {
     margin-top: 1em;
     font-size: 3em;
     text-align: center;
-    transition: all 0.4s ease-in-out;
+    transition: 0.4s;
 }
 
 h1:hover {
     letter-spacing: 0.2em;
-    cursor: pointer;
 }
 
 h4 {
@@ -78,42 +78,43 @@ h4 {
     letter-spacing: 10px;
 }
 
-/* Input */
+/* Form */
 
-#div-inp {
-    width: 100%;
-    max-width: 1080px;
-    margin: auto;
-}
-
-.cls-center, .btn {
-    border: none;
-    display: block;
-    margin: 0 auto;
-    padding: 2% 4%;
-    border-radius: 20px;
+#form-inp {
+    margin-top: 50px;
 }
 
 #inp-link {
-    margin-top: 50px;
+    display: block;
     width: 55%;
-    background-color: #f8f8f8;
+    padding: 18px 25px;
+    margin: auto;
+    border: none;
+    border-radius: 20px;
+    background: #f8f8f8;
+    font-size: 1rem;
+}
+
+.btn {
+    display: block;
+    border: none;
+    border-radius: 20px;
+    padding: 15px 25px;
+    background: #31105c;
+    color: #eee;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.4s;
 }
 
 #btn-submit {
     width: 40%;
-    color: #eee;
-    font-size: 1em;
-    font-weight: 800;
-    background-color: #31105c;
-    transition: all 0.4s ease-in-out;
+    margin: 20px auto;
 }
 
 #btn-submit:hover {
-    cursor: pointer;
-    letter-spacing: 1em;
-    width: 42%;
-    background-color: #522388;
+    background: #522388;
+    letter-spacing: 0.5em;
 }
 
 /* Customization */
@@ -157,36 +158,35 @@ h4 {
 
 /* QR Section */
 
+/* IMPORTANT: hidden class must override display:flex */
+
 .hidden {
     display: none !important;
 }
 
 #qr-section {
-    margin: 5% auto;
-    text-align: center;
-
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    flex-direction: column;
+    margin: 40px auto;
+    text-align: center;
 }
+
+/* QR Preview */
 
 #qrcode {
     width: 290px;
     height: 290px;
-    padding: 0;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
-    /* Checkerboard makes transparency visible */
-    background-color: transparent;
+    background: transparent;
+    overflow: hidden;
 }
 
-/* Preview only */
-
-#qrcode canvas {
+#qrcode canvas,
+#qrcode svg {
     width: 250px !important;
     height: 250px !important;
 }
@@ -194,24 +194,19 @@ h4 {
 /* Download */
 
 #btn-download {
-    margin-top: 20px;
-    padding: 10px 20px;
-    border-radius: 20px;
-    font-weight: 700;
-    background-color: #31105c;
-    color: #eee;
-    cursor: pointer;
-    transition: all 0.4s ease-in-out;
+    margin: 20px auto;
 }
 
 #btn-download:hover {
-    background-color: #6e3aaa;
+    background: #6e3aaa;
     letter-spacing: 0.2em;
 }
 
-input:focus, button:focus {
+/* Focus */
+
+input:focus,
+button:focus {
     outline: none;
-    box-shadow: none;
 }
 
 /* Mobile */
@@ -224,22 +219,14 @@ input:focus, button:focus {
 
     #inp-link {
         width: 90%;
-        height: 50px;
-        padding: 4% 8%;
     }
 
-    .btn, #btn-submit {
+    #btn-submit {
         width: 80%;
-        padding: 3%;
-    }
-
-    #btn-submit:hover {
-        width: 90%;
-        letter-spacing: 0.5em;
     }
 
     #customization {
         width: 95%;
     }
+
 }
-```
