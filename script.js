@@ -1,16 +1,30 @@
-```javascript
-// QR Code instance
+
+const form = document.getElementById("form-inp");
+const input = document.getElementById("inp-link");
+
+const qrSection = document.getElementById("qr-section");
+const qrDiv = document.getElementById("qrcode");
+
+const qrColor = document.getElementById("qr-color");
+const bgColor = document.getElementById("bg-color");
+const transparentBg = document.getElementById("transparent-bg");
+
+const btnDownload = document.getElementById("btn-download");
+
+let qrGenerated = false;
+
+
+// QR Code Configuration
 
 const qrCode = new QRCodeStyling({
 
     width: 1080,
     height: 1080,
 
+    type: "canvas",
     margin: 20,
 
-    type: "png",
-
-    data: "https://example.com",
+    data: "",
 
     dotsOptions: {
         color: "#000000",
@@ -24,45 +38,23 @@ const qrCode = new QRCodeStyling({
 });
 
 
-// HTML elements
-
-const form = document.getElementById("form-inp");
-
-const input = document.getElementById("inp-link");
-
-const qrSection = document.getElementById("qr-section");
-
-const qrDiv = document.getElementById("qrcode");
-
-const btnDownload = document.getElementById("btn-download");
-
-const qrColor = document.getElementById("qr-color");
-
-const bgColor = document.getElementById("bg-color");
-
-const transparentBg = document.getElementById("transparent-bg");
-
-
-// Track generated QR code
-
-let qrGenerated = false;
-
-
 // Append QR code once
 
 qrCode.append(qrDiv);
 
 
-// Generate QR code
+// Generate / Update QR Code
 
 function generateQR() {
 
     const url = input.value.trim();
 
-    if (!url) return;
+    if (!url) {
+        return;
+    }
 
-    const background = transparentBg.checked
-        ? "rgba(0, 0, 0, 0)"
+    const backgroundColor = transparentBg.checked
+        ? "rgba(0,0,0,0)"
         : bgColor.value;
 
     qrCode.update({
@@ -75,7 +67,7 @@ function generateQR() {
         },
 
         backgroundOptions: {
-            color: background
+            color: backgroundColor
         }
 
     });
@@ -87,18 +79,18 @@ function generateQR() {
 }
 
 
-// Form submit
+// Form Submit
 
-form.addEventListener("submit", function(e) {
+form.addEventListener("submit", function(event) {
 
-    e.preventDefault();
+    event.preventDefault();
 
     generateQR();
 
 });
 
 
-// QR foreground color
+// QR Color Change
 
 qrColor.addEventListener("input", function() {
 
@@ -109,7 +101,7 @@ qrColor.addEventListener("input", function() {
 });
 
 
-// Background color
+// Background Color Change
 
 bgColor.addEventListener("input", function() {
 
@@ -120,7 +112,7 @@ bgColor.addEventListener("input", function() {
 });
 
 
-// Transparent background
+// Transparent Background Toggle
 
 transparentBg.addEventListener("change", function() {
 
@@ -137,7 +129,9 @@ transparentBg.addEventListener("change", function() {
 
 btnDownload.addEventListener("click", function() {
 
-    if (!qrGenerated) return;
+    if (!qrGenerated) {
+        return;
+    }
 
     qrCode.download({
 
@@ -147,4 +141,3 @@ btnDownload.addEventListener("click", function() {
     });
 
 });
-```
