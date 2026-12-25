@@ -1,77 +1,783 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>qrGEN — QR Code Studio</title>
 
-    <title>qrGEN</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qr-code-styling/1.9.2/qr-code-styling.js"></script>
 
-    <link rel="stylesheet" href="style.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
 
-    <script src="https://unpkg.com/qr-code-styling/lib/qr-code-styling.js"></script>
+:root {
+    --bg: #f2e6d0;
+    --ink: #29231e;
+    --accent: #f15a24;
+    --green: #799570;
+    --panel: #fffaf0;
+    --border: #29231e;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background-image:
+        linear-gradient(#29231e12 1px, transparent 1px),
+        linear-gradient(90deg, #29231e12 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+
+button, input {
+    font: inherit;
+}
+
+.wrapper {
+    max-width: 1050px;
+    padding: 35px 22px 60px;
+    margin: auto;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 18px;
+}
+
+.logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -2px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.header-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* INTRO */
+
+.intro {
+    margin: 65px 0 40px;
+}
+
+.eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 3px;
+}
+
+h1 {
+    font-size: clamp(45px, 8vw, 85px);
+    line-height: 1;
+    letter-spacing: -6px;
+    margin: 15px 0;
+}
+
+.intro p {
+    font-size: 14px;
+    max-width: 450px;
+    line-height: 1.8;
+    opacity: .7;
+}
+
+/* MAIN LAYOUT */
+
+.studio {
+    display: grid;
+    grid-template-columns: 1fr 0.85fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.panel {
+    background: var(--panel);
+    border: 2px solid var(--ink);
+    padding: 25px;
+    box-shadow: 6px 6px 0 var(--ink);
+}
+
+.panel-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #29231e40;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+.panel-title h2 {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+.number {
+    color: var(--accent);
+    font-family: 'Space Mono', monospace;
+}
+
+/* INPUT */
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.url-input {
+    width: 100%;
+    padding: 16px;
+    border: 1.5px solid var(--ink);
+    background: transparent;
+    outline: none;
+    font-size: 13px;
+    border-radius: 0;
+}
+
+.url-input:focus {
+    border-color: var(--accent);
+}
+
+.generate-btn {
+    width: 100%;
+    border: 2px solid var(--ink);
+    background: var(--accent);
+    color: white;
+    padding: 16px;
+    margin-top: 15px;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.generate-btn:hover {
+    background: var(--ink);
+}
+
+/* OPTIONS */
+
+.options {
+    margin-top: 35px;
+}
+
+.option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px 0;
+    border-bottom: 1px solid #29231e30;
+}
+
+.option-info strong {
+    display: block;
+    font-size: 12px;
+}
+
+.option-info small {
+    font-size: 10px;
+    opacity: .6;
+}
+
+input[type="color"] {
+    width: 48px;
+    height: 38px;
+    border: 1px solid var(--ink);
+    padding: 3px;
+    background: transparent;
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+select {
+    padding: 8px;
+    border: 1px solid var(--ink);
+    background: transparent;
+    font-size: 11px;
+}
+
+/* PREVIEW */
+
+.preview-panel {
+    position: sticky;
+    top: 20px;
+}
+
+.preview-area {
+    background-color: #e8dcc5;
+    background-image:
+        linear-gradient(45deg, #29231e12 25%, transparent 25%),
+        linear-gradient(-45deg, #29231e12 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #29231e12 75%),
+        linear-gradient(-45deg, transparent 75%, #29231e12 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+
+    min-height: 330px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow: hidden;
+}
+
+#qrcode {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 100%;
+}
+
+#qrcode canvas,
+#qrcode svg {
+    display: block;
+    width: 260px !important;
+    height: 260px !important;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.placeholder {
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    opacity: .5;
+    line-height: 2;
+}
+
+.preview-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    margin-top: 17px;
+}
+
+/* DOWNLOAD */
+
+.download-btn {
+    width: 100%;
+    background: var(--green);
+    border: 2px solid var(--ink);
+    padding: 16px;
+    margin-top: 20px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    color: white;
+    transition: .2s;
+}
+
+.download-btn:hover {
+    background: var(--ink);
+}
+
+.download-btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.status {
+    font-size: 11px;
+    font-family: 'Space Mono', monospace;
+    margin-top: 15px;
+    min-height: 18px;
+    color: var(--green);
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 65px;
+    padding-top: 20px;
+    border-top: 2px solid var(--ink);
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    opacity: .7;
+}
+
+@media(max-width: 750px) {
+    .studio {
+        grid-template-columns: 1fr;
+    }
+
+    .preview-panel {
+        position: static;
+    }
+
+    h1 {
+        letter-spacing: -3px;
+    }
+
+    .wrapper {
+        padding: 20px 15px 40px;
+    }
+
+    footer {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <main id="main">
+<div class="wrapper">
 
-        <h1 id="mainheading">qrGEN</h1>
-        <h4>QR CODE GENERATOR</h4>
+    <header>
+        <div class="logo">qr<span>GEN</span>.</div>
+        <div class="header-tag">QR CODE STUDIO / 001</div>
+    </header>
 
-        <!-- URL Input -->
-        <form id="form-inp">
+    <section class="intro">
+        <div class="eyebrow">/// DIGITAL TOOLKIT</div>
+        <h1>Make it<br>scannable<span style="color:#f15a24">.</span></h1>
+        <p>
+            Turn any link into a QR code. Customize its colors,
+            remove the background and export a high-resolution PNG.
+        </p>
+    </section>
 
-            <input
-                type="text"
-                id="inp-link"
-                placeholder="Enter Link Here!"
-                required
-            >
+    <main class="studio">
 
-            <button type="submit" id="btn-submit" class="btn">
-                CONVERT
-            </button>
+        <!-- LEFT: CONTROLS -->
 
-        </form>
+        <section class="panel">
 
-        <!-- Customization -->
-        <section id="customization">
-
-            <h3>CUSTOMIZE QR CODE</h3>
-
-            <div class="color-control">
-                <label for="qr-color">QR Color</label>
-                <input type="color" id="qr-color" value="#000000">
+            <div class="panel-title">
+                <h2>01 / INPUT & SETTINGS</h2>
+                <span class="number">QR_01</span>
             </div>
 
-            <div class="color-control">
-                <label for="bg-color">Background Color</label>
-                <input type="color" id="bg-color" value="#ffffff">
-            </div>
+            <form id="qr-form">
 
-            <div class="color-control">
-                <label for="transparent-bg">Transparent Background</label>
-                <input type="checkbox" id="transparent-bg">
+                <label for="url">ENTER YOUR URL</label>
+
+                <input
+                    type="text"
+                    id="url"
+                    class="url-input"
+                    placeholder="https://example.com"
+                    required
+                >
+
+                <button class="generate-btn" type="submit">
+                    GENERATE QR CODE →
+                </button>
+
+            </form>
+
+            <div class="options">
+
+                <div class="panel-title">
+                    <h2>02 / APPEARANCE</h2>
+                </div>
+
+                <div class="option">
+                    <div class="option-info">
+                        <strong>QR COLOR</strong>
+                        <small>Foreground / Dots</small>
+                    </div>
+
+                    <input type="color" id="qr-color" value="#000000">
+                </div>
+
+                <div class="option">
+                    <div class="option-info">
+                        <strong>BACKGROUND COLOR</strong>
+                        <small>Canvas background</small>
+                    </div>
+
+                    <input type="color" id="bg-color" value="#ffffff">
+                </div>
+
+                <div class="option">
+                    <div class="option-info">
+                        <strong>TRANSPARENT BACKGROUND</strong>
+                        <small>Export without background</small>
+                    </div>
+
+                    <input type="checkbox" id="transparent">
+                </div>
+
+                <div class="option">
+                    <div class="option-info">
+                        <strong>DOT STYLE</strong>
+                        <small>QR pattern appearance</small>
+                    </div>
+
+                    <select id="dot-style">
+                        <option value="rounded">Rounded</option>
+                        <option value="square">Square</option>
+                        <option value="dots">Dots</option>
+                        <option value="classy">Classy</option>
+                        <option value="classy-rounded">Classy Rounded</option>
+                        <option value="extra-rounded">Extra Rounded</option>
+                    </select>
+                </div>
+
             </div>
 
         </section>
 
-        <!-- QR Preview -->
-        <section id="qr-section" class="hidden">
 
-            <div id="qrcode"></div>
+        <!-- RIGHT: PREVIEW -->
 
-            <button id="btn-download" class="btn">
-                DOWNLOAD PNG
+        <section class="panel preview-panel">
+
+            <div class="panel-title">
+                <h2>03 / PREVIEW</h2>
+                <span class="number">LIVE</span>
+            </div>
+
+            <div class="preview-area">
+
+                <div id="qrcode">
+                    <div class="placeholder">
+                        YOUR QR CODE<br>
+                        WILL APPEAR HERE
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="preview-meta">
+                <span>PNG / EXPORT</span>
+                <span>1080 × 1080 PX</span>
+            </div>
+
+            <button id="download-btn" class="download-btn" disabled>
+                ↓ DOWNLOAD PNG
             </button>
+
+            <div id="status" class="status">
+                WAITING FOR INPUT...
+            </div>
 
         </section>
 
     </main>
 
-    <script src="script.js"></script>
+    <footer>
+        <span>qrGEN © 2026</span>
+        <span>BUILT FOR THE INTERNET.</span>
+    </footer>
+
+</div>
+
+
+<script>
+
+// ======================================
+// 1. GET HTML ELEMENTS
+// ======================================
+
+const form = document.getElementById("qr-form");
+
+const urlInput = document.getElementById("url");
+
+const qrColor = document.getElementById("qr-color");
+
+const bgColor = document.getElementById("bg-color");
+
+const transparent = document.getElementById("transparent");
+
+const dotStyle = document.getElementById("dot-style");
+
+const qrContainer = document.getElementById("qrcode");
+
+const downloadBtn = document.getElementById("download-btn");
+
+const statusText = document.getElementById("status");
+
+
+// ======================================
+// 2. CHECK LIBRARY
+// ======================================
+
+if (typeof QRCodeStyling === "undefined") {
+
+    statusText.textContent = "ERROR: QR LIBRARY NOT LOADED.";
+
+    throw new Error("QRCodeStyling library failed to load.");
+
+}
+
+
+// ======================================
+// 3. CREATE QR CODE INSTANCE
+// ======================================
+
+const qrCode = new QRCodeStyling({
+
+    width: 1080,
+
+    height: 1080,
+
+    type: "canvas",
+
+    margin: 20,
+
+    data: "https://example.com",
+
+    qrOptions: {
+        errorCorrectionLevel: "H"
+    },
+
+    dotsOptions: {
+        color: "#000000",
+        type: "rounded"
+    },
+
+    backgroundOptions: {
+        color: "#ffffff"
+    }
+
+});
+
+
+// ======================================
+// 4. STATE
+// ======================================
+
+let generated = false;
+
+
+// ======================================
+// 5. GET CURRENT OPTIONS
+// ======================================
+
+function getOptions() {
+
+    return {
+
+        dotsOptions: {
+
+            color: qrColor.value,
+
+            type: dotStyle.value
+
+        },
+
+        backgroundOptions: {
+
+            color: transparent.checked
+                ? "rgba(0,0,0,0)"
+                : bgColor.value
+
+        }
+
+    };
+
+}
+
+
+// ======================================
+// 6. GENERATE / UPDATE QR
+// ======================================
+
+async function generateQR() {
+
+    const url = urlInput.value.trim();
+
+    if (!url) {
+
+        statusText.textContent = "PLEASE ENTER A URL.";
+
+        return;
+
+    }
+
+    if (url.length > 2000) {
+
+        statusText.textContent = "URL IS TOO LONG.";
+
+        return;
+
+    }
+
+    statusText.textContent = "GENERATING QR CODE...";
+
+    downloadBtn.disabled = true;
+
+    try {
+
+        // Update existing QR configuration.
+
+        qrCode.update({
+
+            data: url,
+
+            ...getOptions()
+
+        });
+
+        // Append only once.
+
+        if (!generated) {
+
+            qrCode.append(qrContainer);
+
+            generated = true;
+
+        }
+
+        // Wait for rendering.
+
+        await new Promise(resolve => setTimeout(resolve, 300));
+
+        downloadBtn.disabled = false;
+
+        statusText.textContent = "QR CODE GENERATED SUCCESSFULLY.";
+
+    } catch (error) {
+
+        console.error(error);
+
+        statusText.textContent = "ERROR GENERATING QR CODE.";
+
+    }
+
+}
+
+
+// ======================================
+// 7. FORM SUBMISSION
+// ======================================
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    generateQR();
+
+});
+
+
+// ======================================
+// 8. LIVE CUSTOMIZATION
+// ======================================
+
+qrColor.addEventListener("input", function() {
+
+    if (generated) generateQR();
+
+});
+
+
+bgColor.addEventListener("input", function() {
+
+    if (generated && !transparent.checked) generateQR();
+
+});
+
+
+transparent.addEventListener("change", function() {
+
+    bgColor.disabled = transparent.checked;
+
+    if (generated) generateQR();
+
+});
+
+
+dotStyle.addEventListener("change", function() {
+
+    if (generated) generateQR();
+
+});
+
+
+// ======================================
+// 9. DOWNLOAD TRANSPARENT PNG
+// ======================================
+
+downloadBtn.addEventListener("click", async function() {
+
+    if (!generated) return;
+
+    downloadBtn.disabled = true;
+
+    statusText.textContent = "PREPARING PNG...";
+
+    try {
+
+        const blob = await qrCode.getRawData("png");
+
+        if (!blob) {
+
+            throw new Error("PNG generation failed.");
+
+        }
+
+        // Create downloadable PNG file.
+
+        const downloadURL = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = downloadURL;
+
+        link.download = "qrGEN.png";
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(downloadURL), 1000);
+
+        statusText.textContent = transparent.checked
+            ? "PNG EXPORTED WITH TRANSPARENCY."
+            : "PNG EXPORTED SUCCESSFULLY.";
+
+    } catch (error) {
+
+        console.error(error);
+
+        statusText.textContent = "DOWNLOAD FAILED. CHECK CONSOLE.";
+
+    }
+
+    downloadBtn.disabled = false;
+
+});
+
+</script>
 
 </body>
 </html>
