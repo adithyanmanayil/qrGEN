@@ -1,3 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>qrGEN</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://unpkg.com/qr-code-styling/lib/qr-code-styling.js"></script>
+</head>
+
+<body>
+
+    <main id="main">
+
+        <h1 id="mainheading">qrGEN</h1>
+        <h4>QR CODE GENERATOR</h4>
+
+        <!-- URL Input -->
+        <form id="form-inp">
+
+            <input
+                type="text"
+                id="inp-link"
+                placeholder="Enter Link Here!"
+                required
+            >
+
+            <button type="submit" id="btn-submit" class="btn">
+                CONVERT
+            </button>
+
+        </form>
+
+        <!-- Customization -->
+        <section id="customization">
+
+            <h3>CUSTOMIZE QR CODE</h3>
+
+            <div class="color-control">
+                <label for="qr-color">QR Color</label>
+                <input type="color" id="qr-color" value="#000000">
+            </div>
+
+            <div class="color-control">
+                <label for="bg-color">Background Color</label>
+                <input type="color" id="bg-color" value="#ffffff">
+            </div>
+
+            <div class="color-control">
+                <label for="transparent-bg">Transparent Background</label>
+                <input type="checkbox" id="transparent-bg">
+            </div>
+
+        </section>
+
+        <!-- QR Preview -->
+        <section id="qr-section" class="hidden">
+
+            <div id="qrcode"></div>
+
+            <button id="btn-download" class="btn">
+                DOWNLOAD PNG
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
 <!DOCTYPE html>
 <html>
 <head>
