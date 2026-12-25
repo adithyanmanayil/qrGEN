@@ -1,48 +1,150 @@
-// Create QRCodeStyling instance
+```javascript
+// QR Code instance
+
 const qrCode = new QRCodeStyling({
-    width: 1080,       // high-res for download
+
+    width: 1080,
     height: 1080,
+
     margin: 20,
+
     type: "png",
+
+    data: "https://example.com",
+
     dotsOptions: {
-        color: "#000",
+        color: "#000000",
         type: "rounded"
     },
+
     backgroundOptions: {
-        color: "transparent"
+        color: "#ffffff"
     }
+
 });
+
+
+// HTML elements
 
 const form = document.getElementById("form-inp");
+
 const input = document.getElementById("inp-link");
+
 const qrSection = document.getElementById("qr-section");
+
 const qrDiv = document.getElementById("qrcode");
+
 const btnDownload = document.getElementById("btn-download");
 
-// Handle form submit
-// Hide QR section initially
-qrSection.style.display = "none";
+const qrColor = document.getElementById("qr-color");
 
-form.addEventListener("submit", function(e) {
-    e.preventDefault();
+const bgColor = document.getElementById("bg-color");
+
+const transparentBg = document.getElementById("transparent-bg");
+
+
+// Track generated QR code
+
+let qrGenerated = false;
+
+
+// Append QR code once
+
+qrCode.append(qrDiv);
+
+
+// Generate QR code
+
+function generateQR() {
+
     const url = input.value.trim();
+
     if (!url) return;
 
-    // Update QR code
-    qrCode.update({ data: url });
+    const background = transparentBg.checked
+        ? "rgba(0, 0, 0, 0)"
+        : bgColor.value;
 
-    // Clear previous QR canvas
-    qrDiv.innerHTML = "";
+    qrCode.update({
 
-    // Append new QR canvas
-    qrCode.append(qrDiv);
+        data: url,
 
-    // Show QR section
-    qrSection.style.display = "flex";
+        dotsOptions: {
+            color: qrColor.value,
+            type: "rounded"
+        },
+
+        backgroundOptions: {
+            color: background
+        }
+
+    });
+
+    qrSection.classList.remove("hidden");
+
+    qrGenerated = true;
+
+}
+
+
+// Form submit
+
+form.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    generateQR();
+
 });
 
 
-// Handle download
-btnDownload.addEventListener("click", () => {
-    qrCode.download({ name: "qrcode", extension: "png" });
+// QR foreground color
+
+qrColor.addEventListener("input", function() {
+
+    if (qrGenerated) {
+        generateQR();
+    }
+
 });
+
+
+// Background color
+
+bgColor.addEventListener("input", function() {
+
+    if (qrGenerated && !transparentBg.checked) {
+        generateQR();
+    }
+
+});
+
+
+// Transparent background
+
+transparentBg.addEventListener("change", function() {
+
+    bgColor.disabled = transparentBg.checked;
+
+    if (qrGenerated) {
+        generateQR();
+    }
+
+});
+
+
+// Download PNG
+
+btnDownload.addEventListener("click", function() {
+
+    if (!qrGenerated) return;
+
+    qrCode.download({
+
+        name: "qrGEN",
+        extension: "png"
+
+    });
+
+});
+```
