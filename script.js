@@ -9,7 +9,7 @@ const qrCode = new QRCodeStyling({
         type: "rounded"
     },
     backgroundOptions: {
-        color: "#ffffff"
+        color: "transparent"
     }
 });
 
